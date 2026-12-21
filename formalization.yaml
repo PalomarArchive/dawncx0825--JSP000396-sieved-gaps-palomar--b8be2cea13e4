@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: Erdős 489. Mean squared gaps in a thin divisor sieve
+  description: For a thin divisor sieve with infinitely many survivors, the sum of the squared gaps
+    divided by the cutoff has a finite limit. The divisor-pair strategy is due to Colin Snyder and
+    GPT-5.6. The count is over positive survivors strictly below the cutoff and includes the gap
+    to the next survivor. The proof uses a bounded gcd, a fractional coordinate and a separable majorant
+    to control the tail.
+  authors:
+  - Xiru An
+  responsible_maintainers:
+  - Xiru An
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+sources:
+- title: Erdős 489, proof claim 36
+  id: https://www.erdosproblems.com/forum/thread/489/proof-claims#proof-claim-36
+  type: web
+  authors:
+  - Colin Snyder
+  relationship: formalizes
+  note: The divisor-pair strategy is due to Colin Snyder and GPT-5.6. The count is over positive
+    survivors strictly below the cutoff and includes the gap to the next survivor. The proof uses
+    a bounded gcd, a fractional coordinate and a separable majorant to control the tail.
+- title: Erdős problem 489
+  id: https://www.erdosproblems.com/489
+  type: web
+  relationship: background
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/489.lean
+  relationship: adapts
+  note: Source of the statement and its conventions. The original question is restated with its answer.
+- id: https://github.com/plby/lean-proofs/tree/main/src/latest/ErdosProblems/Erdos489
+  relationship: other
+  note: Earlier formalization of the gap problem. This implementation uses its own packing, approximation
+    and moving-window argument.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Xiru An directed the project. OpenAI Codex developed the rewritten Lean proofs, adapted
+      the module interfaces and prepared the verification files.
+review:
+  status: Local Lean 4.35.0 compilation and axiom check of the comparison target. No independent
+    human verification is claimed.
+alignment:
+  namespace: StatementReview
+  statements:
+  - source: Erdős 489
+    lean: StatementReview.solve489
+    module: Answer
+    status: proved
+    note: For a thin divisor sieve with infinitely many survivors, the sum of the squared gaps divided
+      by the cutoff has a finite limit.
