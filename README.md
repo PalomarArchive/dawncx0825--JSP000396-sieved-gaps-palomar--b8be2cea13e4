@@ -1,6 +1,14 @@
 # Erdős 489. Mean squared gaps in a thin divisor sieve
 
-For a thin divisor sieve with infinitely many survivors, the sum of the squared gaps divided by the cutoff has a finite limit.
+Let $A$ be a set of natural numbers. Assume that the number of positive elements of $A$ up to $x$ satisfies
+$$
+|A \cap [1,x]| = o(\sqrt{x}) \qquad (x \to \infty).
+$$
+Suppose infinitely many positive integers survive the sieve, meaning that no element of $A$ divides them. List these survivors in increasing order as $b_0,b_1,\ldots$. Then
+$$
+\frac{1}{x}\sum_{b_i < x}(b_{i+1}-b_i)^2
+$$
+has a finite limit as the positive integer cutoff $x$ tends to infinity.
 
 The divisor-pair strategy is due to Colin Snyder and GPT-5.6. The count is over positive survivors strictly below the cutoff and includes the gap to the next survivor. The proof uses a bounded gcd, a fractional coordinate and a separable majorant to control the tail.
 
